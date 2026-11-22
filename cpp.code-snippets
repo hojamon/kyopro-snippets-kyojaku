@@ -94,9 +94,10 @@
   "rle": {
     "prefix": "rle",
     "body": [
-      "void rle(string s,vector<pair<char,int>>&vec){",
-      "  int cnt=1;",
-      "  for(int i=1;i<(int)s.size();i++){",
+      "void rle(const string& s,vector<pair<char,ll>>& vec){",
+      "  if(s.empty()) return;",
+      "  ll cnt=1;",
+      "  for(ll i=1;i<(ll)s.size();i++){",
       "    if(s[i]!=s[i-1]){",
       "      vec.push_back({s[i-1],cnt});",
       "      cnt=0;",
@@ -106,7 +107,7 @@
       "  vec.push_back({s.back(),cnt});",
       "}"
     ],
-    "description": ""
+    "description": "Run-length encoding"
   },
   "rotate_vec": {
     "prefix": "rotate_vec90",
