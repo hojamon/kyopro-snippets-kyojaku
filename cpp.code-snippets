@@ -64,6 +64,18 @@
     ],
     "description": ""
   },
+  "roundTo": {
+    "prefix": ["round", "roundTo"],
+    "body": [
+      "ll roundTo(ll x,ll p){",
+      "  ll r=(x%p+p)%p;  ",
+      "  x-=r;            ",
+      "  if(r*2>=p)x+=p;  ",
+      "  return x;",
+      "}"
+    ],
+    "description": "整数の四捨五入(p=10,100,...の倍数に丸める)"
+  },
   "power": {
     "prefix": "power",
     "body": [
