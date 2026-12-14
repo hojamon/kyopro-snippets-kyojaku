@@ -286,5 +286,21 @@
       "$0"
     ],
     "description": "Sieve: 線形篩(最小素因数)+ factorList/factor"
+  },
+  "enumdiv": {
+    "prefix": ["enumdiv", "divisors"],
+    "body": [
+      "vector<ll>enumdiv(ll n){",
+      "  vector<ll>S;",
+      "  for(ll i=1;i*i<=n;i++)if(n%i==0){",
+      "    S.push_back(i);",
+      "    if(i*i!=n)S.push_back(n/i);",
+      "  }",
+      "  sort(S.begin(),S.end());",
+      "  return S;",
+      "}"
+    ],
+    "description": "約数列挙 O(√n)"
   }
+  
 }
