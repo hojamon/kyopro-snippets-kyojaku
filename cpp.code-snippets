@@ -65,7 +65,10 @@
     "description": ""
   },
   "roundTo": {
-    "prefix": ["round", "roundTo"],
+    "prefix": [
+      "round",
+      "roundTo"
+    ],
     "body": [
       "ll roundTo(ll x,ll p){",
       "  ll r=(x%p+p)%p;  ",
@@ -144,7 +147,10 @@
     "description": ""
   },
   "Geometry 2D": {
-    "prefix": ["geom2d", "geom"],
+    "prefix": [
+      "geom2d",
+      "geom"
+    ],
     "body": [
       "// Vector",
       "const double eps=1e-9;",
@@ -184,7 +190,10 @@
     "description": "2D geometry: eps, equal, Vector"
   },
   "combination mod prime": {
-    "prefix": ["comb", "modcomb"],
+    "prefix": [
+      "comb",
+      "modcomb"
+    ],
     "body": [
       "//combination mod prime",
       "struct modinv{",
@@ -288,7 +297,10 @@
     "description": "Sieve: 線形篩(最小素因数)+ factorList/factor"
   },
   "enumdiv": {
-    "prefix": ["enumdiv", "divisors"],
+    "prefix": [
+      "enumdiv",
+      "divisors"
+    ],
     "body": [
       "vector<ll>enumdiv(ll n){",
       "  vector<ll>S;",
@@ -301,6 +313,39 @@
       "}"
     ],
     "description": "約数列挙 O(√n)"
+  },
+  "Coordinate Compression": {
+    "prefix": [
+      "cc",
+      "compress"
+    ],
+    "body": [
+      "template<typename T=ll>",
+      "struct CC {",
+      "  bool initialized;",
+      "  vector<T> xs;",
+      "  CC(): initialized(false) {}",
+      "  void add(T x) { xs.push_back(x);}",
+      "  void init() {",
+      "    sort(xs.begin(), xs.end());",
+      "    xs.erase(unique(xs.begin(),xs.end()),xs.end());",
+      "    initialized = true;",
+      "  }",
+      "  ll operator()(T x) {",
+      "    if (!initialized) init();",
+      "    return upper_bound(xs.begin(), xs.end(), x) - xs.begin() - 1;",
+      "  }",
+      "  T operator[](ll i) {",
+      "    if (!initialized) init();",
+      "    return xs[i];",
+      "  }",
+      "  ll size() {",
+      "    if (!initialized) init();",
+      "    return xs.size();",
+      "  }",
+      "};",
+      "$0"
+    ],
+    "description": "座標圧縮: add→cc(x)で圧縮後の番号, cc[i]で元の値"
   }
-  
 }
