@@ -260,10 +260,10 @@
       "    }",
       "    return res;",
       "  }",
-      "  vector<pii>factor(int x){",
+      "  vector<pll>factor(int x){",
       "    vector<int>fl=factorList(x);",
       "    if(fl.size()==0)return{};",
-      "    vector<pii>res(1,pii(fl[0],0));",
+      "    vector<pll>res(1,pll(fl[0],0));",
       "    for(int p:fl){",
       "      if(res.back().first==p)res.back().second++;",
       "      else res.emplace_back(p,1);",
@@ -336,5 +336,50 @@
       "$0"
     ],
     "description": "座標圧縮: add→cc(x)で圧縮後の番号, cc[i]で元の値"
+  },
+  "cycle detection (DFS)": {
+    "prefix": [
+      "cycle_detection",
+      "cycle_dfs"
+    ],
+    "body": [
+      "bool cycle_detection(const vector<vector<ll>>&g){",
+      "  ll n=g.size();",
+      "  vector<bool>visited(n,false),finished(n,false);",
+      "  auto dfs=[&](auto self,ll x)->bool{",
+      "    if(visited[x])return false;",
+      "    visited[x]=true;",
+      "    for(auto y:g[x]){",
+      "      if(finished[y])continue;",
+      "      if(visited[y]||self(self,y))return true;",
+      "    }",
+      "    finished[x]=true;",
+      "    return false;",
+      "  };",
+      "  rep(i,n)if(dfs(dfs,i))return true;",
+      "  return false;",
+      "}",
+      "$0"
+    ],
+    "description": "有向グラフの閉路検出(再帰DFS) 閉路があればtrue"
+  },
+  "cycle detection (Kahn)": {
+    "prefix": [
+      "has_cycle",
+      "cycle_kahn"
+    ],
+    "body": [
+      "bool has_cycle(const vector<vector<ll>>&g){",
+      "  ll n=g.size();",
+      "  vector<ll>indeg(n,0),q;",
+      "  for(auto&v:g)for(auto y:v)indeg[y]++;",
+      "  for(ll i=0;i<n;i++)if(indeg[i]==0)q.push_back(i);",
+      "  for(size_t i=0;i<q.size();i++)",
+      "    for(auto y:g[q[i]])if(--indeg[y]==0)q.push_back(y);",
+      "  return (ll)q.size()!=n;",
+      "}",
+      "$0"
+    ],
+    "description": "有向グラフの閉路検出(トポロジカルソート) 閉路があればtrue"
   }
 }
