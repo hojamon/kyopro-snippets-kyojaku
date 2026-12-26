@@ -381,5 +381,47 @@
       "$0"
     ],
     "description": "有向グラフの閉路検出(トポロジカルソート) 閉路があればtrue"
+  },
+  "functional graph cycle": {
+    "prefix": [
+      "func_cycle",
+      "functional"
+    ],
+    "body": [
+      "// Functional Graph(各頂点から辺が1本: v -> p[v], 0-indexed)の閉路検出",
+      "// root[v]: vの成分の閉路上の基準頂点, d[v]: vからroot[v]までの手数",
+      "// len[v]: vの成分の閉路長, on_cycle[v]: vが閉路上にあるか",
+      "struct FuncGraph{",
+      "  static constexpr ll INF=1001001001;",
+      "  ll n;",
+      "  vector<ll>root,d,len;",
+      "  vector<bool>on_cycle;",
+      "  FuncGraph(const vector<ll>&p):n(p.size()),root(n,-1),d(n,INF),len(n,0),on_cycle(n,false){",
+      "    vector<vector<ll>>g(n);",
+      "    rep(i,n)g[p[i]].push_back(i);",
+      "    vector<bool>seen(n,false);",
+      "    rep(r,n){",
+      "      if(root[r]!=-1)continue;",
+      "      ll s=r;",
+      "      while(!seen[s])seen[s]=true,s=p[s];",
+      "      ll t=s;",
+      "      do{on_cycle[t]=true;t=p[t];}while(t!=s);",
+      "      d[s]=0;",
+      "      queue<ll>qu;",
+      "      qu.push(s);",
+      "      vector<ll>comp;",
+      "      while(!qu.empty()){",
+      "        ll x=qu.front();qu.pop();",
+      "        comp.push_back(x);",
+      "        for(auto y:g[x])if(d[y]>d[x]+1)d[y]=d[x]+1,qu.push(y);",
+      "      }",
+      "      ll m=d[p[s]]+1;",
+      "      for(auto x:comp)root[x]=s,len[x]=m;",
+      "    }",
+      "  }",
+      "};",
+      "$0"
+    ],
+    "description": "Functional Graphの閉路: 基準頂点root, 距離d, 閉路長len, on_cycle O(N)"
   }
 }
